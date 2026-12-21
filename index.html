@@ -107,6 +107,24 @@ select.ph{color:var(--mute)}select.ph option{color:var(--ink)}
 .stpill.st-none{background:var(--soft);color:var(--mute)}
 .stpill.flash{animation:pillflash 1.5s ease}@keyframes pillflash{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}50%{transform:scale(1)}75%{transform:scale(1.1)}}
 .pausedbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1.5px solid var(--dawn);background:color-mix(in srgb,var(--dawn) 12%,var(--card))}.pausedbar .grow{flex:1 1 220px}.pausedbar p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.pcard{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);margin-top:20px}
+.pc-head{display:flex;gap:14px;align-items:flex-start;padding:20px;background:radial-gradient(120% 120% at 10% 100%,rgb(255 138 92/.35),transparent 60%),linear-gradient(150deg,#141c5a,#2a3aa8);color:#fff;position:relative}
+.pc-head .av{width:58px;height:58px;font-size:20px;background:rgb(255 255 255/.16);color:#fff;border:2px solid rgb(255 255 255/.4)}
+.pc-id{flex:1 1 auto}.pc-id h2{font-size:22px;margin:0;color:#fff}.pc-id p{margin:2px 0 8px;color:rgb(255 255 255/.82)}
+.pc-id .chip{background:rgb(255 255 255/.16);color:#fff}
+.pc-st{position:absolute;top:14px;inset-inline-end:14px;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pc-st.st-active{background:#1b8a5a;color:#fff}.pc-st.st-paused{background:#ff8a5c;color:#2a1406}
+.pc-head{padding-inline-end:120px}
+.pcard.is-paused .pc-head{filter:saturate(.55)}
+.pc-body{padding:16px 20px 6px}.pc-meta{margin:0 0 8px;color:var(--mute);font-size:15px}
+.pc-paused{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--dawn) 14%,var(--card));border:1px solid color-mix(in srgb,var(--dawn) 40%,var(--line))}.pc-paused p{margin:0 0 8px;font-size:14px}
+.warnline2{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--dawn) 14%,transparent);font-size:14px}
+.meter2{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.meter2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffc46b,#ff8a5c)}
+.pc-more{border:0;background:transparent;margin:10px 0 0}.pc-more summary{padding:10px 0;color:var(--pri);list-style:none}.pc-more summary::-webkit-details-marker{display:none}
+.pc-more .m2{display:none}.pc-more[open] .m1{display:none}.pc-more[open] .m2{display:inline}
+.pc-acts{display:flex;flex-wrap:wrap;gap:10px;padding:12px 20px 20px;border-top:1px solid var(--line)}.pc-acts .btn{flex:1 1 140px}
+.deldone{margin-top:20px;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--soft)}.deldone p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:600px){.pc-head{flex-wrap:wrap;padding-inline-end:20px;padding-top:44px}nav.tabs{gap:0;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto}.tabs a{padding:6px 7px;font-size:14px;white-space:nowrap;flex:none}}
 .keytip{margin:4px 0;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px}
 .movebox{border:1.5px solid var(--dawn);background:color-mix(in srgb,var(--dawn) 12%,var(--card));border-radius:14px;padding:12px 14px;margin:12px 0}.movebox p{margin:4px 0 0;font-size:15px}
 .warnbtn{background:var(--bad)!important;color:#fff!important;box-shadow:none!important}
@@ -218,7 +236,7 @@ const CONFIG={
 const APP_VERSION='1.8';
 const FEATURE_OPPS=false;
 const L={
-home:['الرئيسية','Home'],profile:['ملفي','My profile'],how:['كيف نعمل','How it works'],about:['عن جسر','About'],admin:['الإدارة','Admin'],brand:['جسر','Jisr'],
+home:['الرئيسية','Home'],profile:['ملفي الشخصي','My profile'],how:['كيف نعمل','How it works'],about:['عن جسر','About'],admin:['الإدارة','Admin'],brand:['جسر','Jisr'],
 heroT:['مستقبلك المهني <em>يبدأ بخطوة</em>','Your career <em>starts with one step</em>'],
 heroP:['سجّل ملفك المهني مجاناً، ودعنا نوصل خبراتك وشهاداتك إلى شركات توظيف متخصصة تبحث عن أمثالك.','Register your professional profile for free, and we’ll bring your experience and certificates to specialised recruitment companies looking for people like you.'],
 ctaReg:['سجّل ملفك مجاناً','Register for free'],ctaEdit:['حدّث ملفك','Update your profile'],ctaHow:['كيف نعمل','How it works'],
@@ -250,9 +268,13 @@ iosT:['ثبّت «جسر» على شاشتك','Install Jisr on your Home Screen'
 keyTip:['قبل تغيير جوالك أو حذف التطبيق، انسخ هذا المفتاح واحفظه.','Before changing phones or deleting the app, copy and save this key.'],
 keyCopiedMsg:['تم نسخ المفتاح — الصقه الآن في رسالة لنفسك على واتساب','Key copied — paste it now in a WhatsApp note to yourself'],
 keyNotYet:['لم تنسخ المفتاح بعد! بدونه قد تفقد ملفك. اضغط مرة أخرى للتأكيد','You haven’t copied the key! Without it you may lose your profile. Press again to confirm'],
-moveT:['هل تنوي تغيير جوالك أو حذف التطبيق فقط؟','Just changing phones or removing the app?'],moveP:['لا تحذف ملفك. انسخ مفتاح الاسترجاع واحفظه، وعلى الجوال الجديد تستعيد ملفك كاملاً من صفحة «ملفي».','Don’t delete your profile. Copy and save your recovery key; on the new phone restore everything from “My profile”.'],
+moveT:['هل تنوي تغيير جوالك أو حذف التطبيق فقط؟','Just changing phones or removing the app?'],moveP:['لا تحذف ملفك. انسخ مفتاح الاسترجاع واحفظه، وعلى الجوال الجديد تستعيد ملفك كاملاً من صفحة «ملفي الشخصي».','Don’t delete your profile. Copy and save your recovery key; on the new phone restore everything from “My profile”.'],
 pillNone:['غير مسجّل','Not registered'],pillActive:['ملفك نشط','Profile active'],pillPaused:['المشاركة موقوفة','Sharing paused'],
 pausedBarT:['مشاركة ملفك موقوفة حالياً','Your profile sharing is paused'],pausedBarP:['ملفك محفوظ، لكنه لا يُعرض على شركات التوظيف حتى تعيد التفعيل.','Your profile is kept but not shown to recruiters until you resume.'],
+field2:['مجال آخر يمكنك العمل فيه (اختياري)','Another field you can work in (optional)'],noField2:['— لا يوجد —','— None —'],
+editMine:['تعديل ملفي','Edit my profile'],manageMine:['إدارة ملفي','Manage my profile'],more:['المزيد','More details'],less:['إخفاء التفاصيل','Hide details'],cancelEdit:['إلغاء التعديل','Cancel editing'],
+stActive:['نشط','Active'],stPaused:['موقوف مؤقتاً','Paused'],docsN:['وثائق مرفقة','documents attached'],
+delDoneT:['تم حذف ملفك','Your profile was deleted'],delDoneP:['حُذفت بياناتك ووثائقك. يمكنك التسجيل من جديد في أي وقت.','Your data and documents were removed. You can register again any time.'],
 keyMsg:['مفتاح استرجاع ملفي في تطبيق جسر (لا تشاركه):','My Jisr recovery key (do not share):'],
 myT:['ملفك المهني','Your professional profile'],mySub:['كلما كان ملفك أكمل، زادت فرص ترشيحك. الحقول المعلَّمة بـ * مطلوبة.','The more complete your profile, the better your chances. Fields marked * are required.'],
 regd:['ملفك مسجّل','Your profile is registered'],notRegd:['لم تسجّل ملفك بعد','You haven’t registered yet'],pausedT:['المشاركة موقوفة مؤقتاً','Sharing is paused'],
@@ -298,9 +320,9 @@ q1:['هل التسجيل مجاني؟','Is it free?'],a1:['نعم، بالكام
 q2:['من يرى بياناتي؟','Who sees my data?'],a2:['ملفك لا يظهر للعامة. يطّلع عليه فريق جسر، ويُشارك مع شركات توظيف شريكة فقط بعد موافقتك عند التسجيل.','Your profile is never public. The Jisr team sees it, and it is shared with partner recruiters only after your consent.'],
 q3:['هل تضمن لي المنصة وظيفة؟','Do you guarantee a job?'],a3:['لا. نحن نوصل ملفك إلى شركات التوظيف، والقرار والتعاقد يكونان بين الشركة وبينك.','No. We bring your profile to recruiters; hiring decisions and contracts are between you and the employer.'],
 q4:['طلب مني أحد مالاً باسم جسر، ماذا أفعل؟','Someone asked me for money in Jisr’s name?'],a4:['لا تدفع. هذه الجهة ليست منا. أبلغنا عبر نموذج التواصل أدناه.','Don’t pay. They are not us. Tell us using the form below.'],
-q6:['غيّرت جوالي أو حذفت التطبيق، كيف أستعيد ملفي؟','I changed phones or reinstalled — how do I get my profile back?'],a6:['افتح «ملفي» والصق «مفتاح الاسترجاع» الذي حفظته عند التسجيل. تجده في صفحة «ملفي» على جوالك القديم.','Open “My profile” and paste the recovery key you saved at registration. It is shown on “My profile” on your old phone.'],
+q6:['غيّرت جوالي أو حذفت التطبيق، كيف أستعيد ملفي؟','I changed phones or reinstalled — how do I get my profile back?'],a6:['افتح «ملفي الشخصي» والصق «مفتاح الاسترجاع» الذي حفظته عند التسجيل. تجده في صفحة «ملفي الشخصي» على جوالك القديم.','Open “My profile” and paste the recovery key you saved at registration. It is shown on “My profile” on your old phone.'],
 q7:['كيف أثبّت التطبيق؟ ظهر لي تحذير','How do I install the app? I got a warning'],a7:['التطبيق يُنزَّل من رابط مباشر وليس من المتجر، لذلك يطلب أندرويد السماح بالتثبيت من «مصدر غير معروف». اسمح به لمتصفحك أو لتطبيق الملفات، ثم أكمل التثبيت. التحديثات تُثبَّت فوق النسخة القديمة دون حذفها.','The app is a direct download, not from the store, so Android asks you to allow installs from an “unknown source”. Allow it for your browser or Files app, then continue. Updates install over the old version.'],
-q5:['كيف أوقف المشاركة أو أحذف بياناتي؟','How do I pause or delete my data?'],a5:['من صفحة «ملفي» اضغط «حذف ملفي»، وستجد خيار إيقاف المشاركة مؤقتاً أو الحذف النهائي.','On “My profile”, press “Delete my profile” to pause sharing or delete permanently.'],
+q5:['كيف أوقف المشاركة أو أحذف بياناتي؟','How do I pause or delete my data?'],a5:['من صفحة «ملفي الشخصي» اضغط «حذف ملفي»، وستجد خيار إيقاف المشاركة مؤقتاً أو الحذف النهائي.','On “My profile”, press “Delete my profile” to pause sharing or delete permanently.'],
 cfT:['تواصل معنا / أبلغ عن مشكلة','Contact us / report a problem'],cfKind:['النوع','Type'],k_q:['استفسار','Question'],k_fraud:['بلاغ احتيال','Fraud report'],k_other:['أخرى','Other'],
 cfMsg:['رسالتك *','Your message *'],orEmail:['أو راسلنا على البريد الإلكتروني','Or email us'],writeEmail:['أرسل بريداً','Send email'],cfPhone:['رقم للتواصل (اختياري)','Contact number (optional)'],send:['إرسال','Send'],sent:['وصلتنا رسالتك، شكراً لك','Message received, thank you'],
 adminT:['لوحة الإدارة','Admin dashboard'],adminLogin:['دخول الإدارة','Admin sign-in'],password:['كلمة المرور','Password'],enter:['دخول','Sign in'],
@@ -323,7 +345,7 @@ pr1T:['ما البيانات التي نجمعها','What we collect'],pr1P:['م
 pr2T:['لماذا نجمعها','Why'],pr2P:['لعرض ملفك على شركات توظيف شريكة بهدف ترشيحك لفرص عمل، وللتواصل معك بخصوص هذه الفرص أو بخصوص رسائلك.','To present your profile to partner recruitment companies to put you forward for jobs, and to contact you about those opportunities or your messages.'],
 pr3T:['مع من نشاركها','Who we share it with'],pr3P:['مع شركات توظيف متخصصة شريكة فقط، وبعد موافقتك الصريحة عند التسجيل. قد تحصل جسر على مقابل من هذه الشركات لقاء خدماتها، ولا يُطلب منك أي مبلغ. نطلب من الشركات الشريكة عدم إعادة مشاركة بياناتك مع أي طرف آخر. لا ننشر ملفك للعامة.','Only with specialised partner recruitment companies, and only after your explicit consent at registration. Jisr may be paid by these companies for its services; you are never charged. We require partners not to pass your data on. Your profile is never published.'],
 pr4T:['أين تُحفظ','Where it is stored'],pr4P:['تُحفظ بياناتك ووثائقك في حساب المنصة على خدمات Google (جداول Google وGoogle Drive)، ولا يصل إليها إلا فريق جسر. على جوالك تُحفظ نسخة من ملفك ومفتاح الاسترجاع فقط.','Your data and documents are stored in the platform’s account on Google services (Google Sheets and Drive), accessible only to the Jisr team. Your phone keeps only a copy of your profile and your recovery key.'],
-pr5T:['حقوقك','Your rights'],pr5P:['يمكنك في أي وقت تعديل ملفك، أو إيقاف مشاركته مؤقتاً، أو حذفه نهائياً مع وثائقه من صفحة «ملفي». بعد الحذف لا نعرض ملفك على أي شركة جديدة.','At any time you can edit your profile, pause sharing, or permanently delete it with its documents from “My profile”. After deletion it is not presented to any new company.'],
+pr5T:['حقوقك','Your rights'],pr5P:['يمكنك في أي وقت تعديل ملفك، أو إيقاف مشاركته مؤقتاً، أو حذفه نهائياً مع وثائقه من صفحة «ملفي الشخصي». بعد الحذف لا نعرض ملفك على أي شركة جديدة.','At any time you can edit your profile, pause sharing, or permanently delete it with its documents from “My profile”. After deletion it is not presented to any new company.'],
 pr6T:['مدة الاحتفاظ','Retention'],pr6P:['نحتفظ بملفك ما دام قائماً. الملف الموقوف يبقى محفوظاً ولا يُشارك، والملف المحذوف يُزال من قاعدة البيانات وتُحذف وثائقه.','We keep your profile while it exists. A paused profile is kept but not shared; a deleted profile is removed and its documents deleted.'],
 pr7T:['العمر','Age'],pr7P:['المنصة مخصصة للباحثين عن عمل بعمر 18 سنة فأكثر.','The platform is for job seekers aged 18 and over.'],
 pr8T:['التعديلات','Changes'],pr8P:['قد نحدّث هذه السياسة، ونعرض تاريخ آخر تحديث أعلاها. التغييرات الجوهرية نعلنها داخل التطبيق.','We may update this policy and show the date above. Material changes are announced in the app.'],
@@ -344,7 +366,7 @@ let M=(()=>{try{return JSON.parse(localStorage.getItem(ST)||'null')}catch(e){ret
 if(!M||!M.uid)M={schema:1,uid:rnd(20,'abcdefghijklmnopqrstuvwxyz0123456789'),token:rnd(32,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'),profile:null,docs:[],status:'active',verified:false};
 function store(){try{localStorage.setItem(ST,JSON.stringify(M));return true}catch(e){toast(t('srvFail'),1);return false}}
 store();
-let keyCopied=false,keyArm=false,pendingFiles=[],pendingField='',dirty=false,stats=null,ADM={pass:null,list:null,q:'',field:'',city:'',ver:false,docs:false,active:false},sheetCtx=null;
+let editMode=false,justDeleted=false,keyCopied=false,keyArm=false,pendingFiles=[],pendingField='',dirty=false,stats=null,ADM={pass:null,list:null,q:'',field:'',city:'',ver:false,docs:false,active:false},sheetCtx=null;
 
 /* ---------- الاتصال بالخادم ---------- */
 async function api(action,payload){
@@ -388,7 +410,7 @@ function pill(flash){const el=$('#stPill');if(!el)return;const st=!M.profile?'no
 function pausedBar(){return M.profile&&M.status==='paused'?`<div class="wrap"><div class="pausedbar"><div class="grow"><b>⏸ ${t('pausedBarT')}</b><p>${t('pausedBarP')}</p></div><button class="btn glow sm" data-act="resume">${t('resume')}</button></div></div>`:''}
 function render(){chrome();const r=route();dirty=false;const v=$('#view');
  if(r==='home'){v.innerHTML=homeHTML();counters();fillFields()}
- else if(r==='profile'){pendingFiles=[];v.innerHTML=`<div class="wrap"><p class="note" id="cfgNote" hidden></p><div id="stat"></div>${M.profile?'':restoreCard()}<div id="formWrap">${profileForm()}</div>${M.profile?keyCard():''}<div id="mng"></div>${shareCard()}</div>`;fillStatus();fillDocs();fillMng()}
+ else if(r==='profile'){pendingFiles=[];const reg=!!M.profile;v.innerHTML=`<div class="wrap"><p class="note" id="cfgNote" hidden></p>${!reg&&justDeleted?`<div class="deldone"><b>${t('delDoneT')}</b><p>${t('delDoneP')}</p></div>`:''}<div id="stat"></div>${reg?'':restoreCard()}<div id="formWrap" ${reg&&!editMode?'hidden':''}>${profileForm()}</div>${reg?keyCard():''}${shareCard()}</div>`;fillStatus();fillDocs()}
  else if(r==='how')v.innerHTML=howHTML();
  else if(r==='about')v.innerHTML=aboutHTML();
  else{v.innerHTML=adminHTML();fillAdmin()}
@@ -435,15 +457,32 @@ const certRow=c=>`<div class="rep" data-rep="cert"><input data-k="n" placeholder
 const xpRow=c=>`<div class="rep" data-rep="xp"><input data-k="t" placeholder="${t('expT')}" value="${esc(c.t)}"><input data-k="c" placeholder="${t('expC')}" value="${esc(c.c)}"><input class="y" data-k="y" placeholder="${t('expY')}" value="${esc(c.y)}"><button type="button" class="btn sm ghost danger" data-act="rmrow">${t('remove')}</button></div>`;
 function fillStatus(){const s=$('#stat');if(!s)return;const p=M.profile;
  if(!p){s.innerHTML=`<div class="status"><div><h2>${t('notRegd')}</h2><p>${t('heroP')}</p></div></div>`;return}
- if(M.status==='paused'){s.innerHTML=`<div class="status"><div><h2>${t('pausedT')}</h2><p>${t('pausedP')}</p></div><button class="btn glow" data-act="resume">${t('resume')}</button></div>`;return}
- const nd=(M.docs||[]).length,n=completeness(p,nd);
- s.innerHTML=`<div class="status"><div><h2>✓ ${t('regd')}</h2><p>${t('updatedAt')}: ${fmtD(p.updated)}</p>
- <div class="chips" style="margin-top:10px">${M.verified?`<span class="chip">✓ ${t('verified')}</span>`:''}<span class="chip">${t('shared')}</span></div>
- ${!nd?`<p class="warnline">${t('docsMissing')}</p>`:''}
- <p style="margin-top:12px">${t('complete')}: ${n} / 10</p><div class="meter" role="img" aria-label="${n}/10"><i style="width:${n*10}%"></i></div><p style="font-size:12px">${t('completeHow')}</p></div></div>`}
+ const nd=(M.docs||[]).length,n=completeness(p,nd),paused=M.status==='paused';
+ const meta=[p.city&&[p.city,p.country].filter(Boolean).join('، '),p.degree&&p.degree!=='none'?t('dg_'+p.degree):'',p.exp!==''&&p.exp!=null?p.exp+' '+t('yrs'):''].filter(Boolean);
+ const list=(arr,f)=>arr&&arr.length?`<div class="list">${arr.map(f).join('')}</div>`:'';
+ s.innerHTML=`<section class="pcard ${paused?'is-paused':''}">
+ <div class="pc-head"><div class="av">${initials(p.name)}</div><div class="pc-id"><h2>${esc(p.name)}</h2><p>${esc(p.headline)}</p>
+ <div class="chips"><span class="chip">${t('f_'+(p.field||'other'))}</span>${p.field2?`<span class="chip">${t('f_'+p.field2)}</span>`:''}</div></div>
+ <span class="pc-st ${paused?'st-paused':'st-active'}">${paused?'⏸ '+t('stPaused'):'● '+t('stActive')}</span></div>
+ <div class="pc-body">${meta.length?`<p class="pc-meta">${meta.map(esc).join(' · ')}</p>`:''}
+ <div class="chips">${M.verified?`<span class="chip ok">✓ ${t('verified')}</span>`:''}${nd?`<span class="chip">📎 ${nd} ${t('docsN')}</span>`:''}</div>
+ ${paused?`<div class="pc-paused"><p>${t('pausedP')}</p><button class="btn glow sm" data-act="resume">${t('resume')}</button></div>`:''}
+ ${!nd&&!paused?`<p class="warnline2">${t('docsMissing')}</p>`:''}
+ <p class="meta" style="margin:12px 0 4px">${t('complete')}: ${n} / 10</p><div class="meter2" role="img" aria-label="${n}/10"><i style="width:${n*10}%"></i></div>
+ <details class="pc-more"><summary><span class="m1">${t('more')}</span><span class="m2">${t('less')}</span></summary>
+ ${p.summary?`<p class="prose">${esc(p.summary)}</p>`:''}
+ <div class="kv"><div>${t('avail')}<b>${t(p.avail||'now')}</b></div>${p.langs?`<div>${t('langs')}<b>${esc(p.langs)}</b></div>`:''}${p.major?`<div>${t('major')}<b>${esc(p.major)}</b></div>`:''}<div>${t('relocate').split(' ')[0]}<b>${p.relocate?'✓':'—'}</b></div></div>
+ ${(p.skills||[]).length?`<h3 class="sec">${t('skills')}</h3><div class="chips">${p.skills.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div>`:''}
+ ${(p.certs||[]).length?`<h3 class="sec">${t('certs')}</h3>`+list(p.certs,c=>`<div class="item"><div class="grow"><b>${esc(c.n)}</b><span class="meta">${esc(c.i)}</span></div><span class="chip">${esc(c.y)}</span></div>`):''}
+ ${(p.xp||[]).length?`<h3 class="sec">${t('exps')}</h3>`+list(p.xp,c=>`<div class="item"><div class="grow"><b>${esc(c.t)}</b><span class="meta">${esc(c.c)}</span></div><span class="chip">${esc(c.y)}</span></div>`):''}
+ ${nd?`<h3 class="sec">${t('docs')}</h3>`+list(M.docs,d=>`<div class="item"><div class="grow"><b>${esc(d.name)}</b><span class="meta">${t('d_'+(d.type||'other'))}</span></div></div>`):''}
+ <h3 class="sec">${t('contact')}</h3><p class="prose" dir="ltr" style="text-align:start">${esc(p.phone)}${p.email?'<br>'+esc(p.email):''}</p>
+ <p class="meta">${t('updatedAt')}: ${fmtD(p.updated)}</p></details></div>
+ <div class="pc-acts"><button class="btn pri" data-act="editme">✏️ ${editMode?t('cancelEdit'):t('editMine')}</button><button class="btn" data-act="askdel">⚙️ ${t('manageMine')}</button></div></section>`}
 function profileForm(){const s=M.profile||{},dm=s.docsMode||'now';
  return `<section class="panel"><h2>${t('myT')}</h2><p class="sub">${t('mySub')}</p><form id="fs" autocomplete="on">
  <div class="row2">${fld('s_name','name',s.name)}<div class="fld"><label for="s_field">${t('field')}</label><select id="s_field" class="${(s.field||pendingField)?'':'ph'}"><option value="">${t('pickField')}</option>${FIELDS.map(f=>`<option value="${f}" ${(s.field||pendingField)===f?'selected':''}>${t('f_'+f)}</option>`).join('')}</select></div>
+ <div class="fld"><label for="s_field2">${t('field2')}</label><select id="s_field2"><option value="">${t('noField2')}</option>${FIELDS.map(f=>`<option value="${f}" ${s.field2===f?'selected':''}>${t('f_'+f)}</option>`).join('')}</select></div>
  ${fld('s_head','headline',s.headline)}${sel('s_deg','degree',DG,s.degree||'none','dg_')}${fld('s_major','major',s.major)}${fld('s_country','country',s.country)}${fld('s_city','city',s.city)}${fld('s_phone','phone',s.phone,'tel','phoneHint')}${fld('s_email','email',s.email,'email')}${fld('s_exp','exp',s.exp??'','number')}${sel('s_avail','avail',AV,s.avail||'now')}</div>
  ${fld('s_sum','summary',s.summary,'area','summaryHint')}${fld('s_skills','skills',(s.skills||[]).join('، '),'text','skillsHint')}${fld('s_langs','langs',s.langs)}
  <label class="check"><input type="checkbox" id="s_rel" ${s.relocate?'checked':''}> ${t('relocate')}</label>
@@ -477,7 +516,7 @@ async function saveProfile(){
  if(!name||!field||!headline||!phone){toast(t('need'),1);$(!name?'#s_name':!field?'#s_field':!headline?'#s_head':'#s_phone').focus();return}
  if(!$('#s_decl').checked||!$('#s_consent').checked){toast(t('needBoth'),1);(!$('#s_decl').checked?$('#s_decl'):$('#s_consent')).focus();return}
  const dm=(document.querySelector('input[name=dm]:checked')||{}).value||'now';
- const p={name,field,headline,degree:val('s_deg'),major:val('s_major'),country:val('s_country'),city:val('s_city'),phone,email:val('s_email'),exp:val('s_exp')===''?'':Math.max(0,Math.min(60,+val('s_exp')||0)),avail:val('s_avail'),relocate:$('#s_rel').checked,
+ const f2=val('s_field2');const p={name,field,field2:f2&&f2!==field?f2:'',headline,degree:val('s_deg'),major:val('s_major'),country:val('s_country'),city:val('s_city'),phone,email:val('s_email'),exp:val('s_exp')===''?'':Math.max(0,Math.min(60,+val('s_exp')||0)),avail:val('s_avail'),relocate:$('#s_rel').checked,
   summary:val('s_sum').slice(0,2000),skills:val('s_skills').split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,30),langs:val('s_langs'),certs:reps('cert').slice(0,20),xp:reps('xp').slice(0,20),docsMode:dm,declaration:true,consent:true};
  busy(true);
  try{const j=await api('save',{uid:M.uid,token:M.token,profile:p});
@@ -488,7 +527,7 @@ async function saveProfile(){
   for(const x of list){busy(true,t('uploadingN')+' '+(done+1)+'/'+list.length);
    try{const data=await b64(x.file);const j=await api('upload',{uid:M.uid,token:M.token,name:x.file.name.slice(0,100),type:x.type,mime:x.file.type,data});M.docs=j.docs;store();pendingFiles=pendingFiles.filter(y=>y!==x);done++}
    catch(e){busy(false);fillDocs();toast(errMsg(e)+' — '+x.file.name,1);return}}}
- busy(false);pendingFiles=[];pendingField='';dirty=false;toast(t('saved'));render();scrollTo(0,0);pill(isNew);if(isNew)keyDialog()}
+ busy(false);pendingFiles=[];pendingField='';dirty=false;editMode=false;justDeleted=false;toast(t('saved'));render();scrollTo(0,0);pill(isNew);if(isNew)keyDialog()}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(new Error('read_failed'));r.readAsDataURL(f)});
 function addFile(f){if(!f)return;if(((M.docs||[]).length+pendingFiles.length)>=8){toast(t('tooMany'),1);return}
  if(!/^(application\/pdf|image\/(png|jpeg|webp))$/.test(f.type)||f.size>8*1024*1024){toast(t('badFile'),1);return}
@@ -525,7 +564,7 @@ function adminHTML(){const cities=[...new Set((ADM.list||[]).map(p=>String(p.cit
  <div class="chk"><label><input type="checkbox" id="aact" ${ADM.active?'checked':''}>${t('onlyActive')}</label><label><input type="checkbox" id="aver" ${ADM.ver?'checked':''}>${t('onlyVer')}</label><label><input type="checkbox" id="adocs" ${ADM.docs?'checked':''}>${t('onlyDocs')}</label></div></div>
  <p class="meta" id="acount"></p><div class="grid" id="alist"></div></section></div>`}
 const isVerRow=p=>p.verified==='نعم';
-function aFiltered(){return (ADM.list||[]).filter(p=>(!ADM.field||p.fieldKey===ADM.field)&&(!ADM.city||String(p.city||'').trim()===ADM.city)&&(!ADM.active||p.status!=='موقوف')&&(!ADM.ver||isVerRow(p))&&(!ADM.docs||(p._docs||[]).length)&&has([p.name,p.headline,p.major,p.skills,p.city,p.country,p.phone,p.email].join(' '),ADM.q)).sort((a,b)=>(+b.updated||0)-(+a.updated||0))}
+function aFiltered(){return (ADM.list||[]).filter(p=>(!ADM.field||p.fieldKey===ADM.field||p.fieldKey2===ADM.field)&&(!ADM.city||String(p.city||'').trim()===ADM.city)&&(!ADM.active||p.status!=='موقوف')&&(!ADM.ver||isVerRow(p))&&(!ADM.docs||(p._docs||[]).length)&&has([p.name,p.headline,p.major,p.skills,p.city,p.country,p.phone,p.email].join(' '),ADM.q)).sort((a,b)=>(+b.updated||0)-(+a.updated||0))}
 function fillAdmin(){const s=$('#astats');if(!s)return;const l=ADM.list||[];
  s.innerHTML=`<div>${t('aTotal')}<b>${l.length}</b></div><div>${t('aActive')}<b>${l.filter(p=>p.status!=='موقوف').length}</b></div><div>${t('aVer')}<b>${l.filter(isVerRow).length}</b></div><div>${t('aDocs')}<b>${l.filter(p=>(p._docs||[]).length).length}</b></div>`;fillAList()}
 function fillAList(){const l=$('#alist');if(!l)return;const ps=aFiltered();$('#acount').textContent=ps.length+' '+t('results');
@@ -534,7 +573,7 @@ function fillAList(){const l=$('#alist');if(!l)return;const ps=aFiltered();$('#a
  <div class="chips">${p.status==='موقوف'?`<span class="chip acc">${t('st_paused')}</span>`:''}${isVerRow(p)?`<span class="chip ok">✓ ${t('verified')}</span>`:''}${(p._docs||[]).length?`<span class="chip">${t('docs')}: ${p._docs.length}</span>`:`<span class="chip">${esc(p.docsMode)}</span>`}</div></button>`).join(''):`<div class="empty">${t('noResults')}</div>`}
 function aPerson(id){const s=(ADM.list||[]).find(x=>x.id===id);if(!s)return;sheetCtx='aperson:'+id;const wa=safeUrl(s.wa)||waLink(s.phone);
  $('#sheetBody').innerHTML=`<div class="who"><div class="av">${initials(s.name)}</div><div><h2 style="font-size:22px;padding-inline-end:40px">${esc(s.name)}</h2><div class="meta"><span>${esc(s.headline)}</span></div></div></div>
- <div class="kv"><div>${t('field').replace(' *','')}<b>${esc(s.field)}</b></div><div>${t('city')}<b>${esc([s.city,s.country].filter(Boolean).join('، ')||'—')}</b></div><div>${t('degree')}<b>${esc(s.degree||'—')}${s.major?' — '+esc(s.major):''}</b></div><div>${t('exp')}<b>${s.exp===''||s.exp==null?'—':esc(s.exp)}</b></div><div>${t('avail')}<b>${esc(s.avail||'—')}</b></div>${s.langs?`<div>${t('langs')}<b>${esc(s.langs)}</b></div>`:''}<div>${t('consentAt')}<b>${fmtD(s.consentAt)}</b></div></div>
+ <div class="kv"><div>${t('field').replace(' *','')}<b>${esc(s.field)}${s.field2?' + '+esc(s.field2):''}</b></div><div>${t('city')}<b>${esc([s.city,s.country].filter(Boolean).join('، ')||'—')}</b></div><div>${t('degree')}<b>${esc(s.degree||'—')}${s.major?' — '+esc(s.major):''}</b></div><div>${t('exp')}<b>${s.exp===''||s.exp==null?'—':esc(s.exp)}</b></div><div>${t('avail')}<b>${esc(s.avail||'—')}</b></div>${s.langs?`<div>${t('langs')}<b>${esc(s.langs)}</b></div>`:''}<div>${t('consentAt')}<b>${fmtD(s.consentAt)}</b></div></div>
  <p class="chips">${s.status==='موقوف'?`<span class="chip acc">${t('st_paused')}</span>`:''}${isVerRow(s)?`<span class="chip ok">✓ ${t('verified')}</span>`:''}${s.relocate==='نعم'?`<span class="chip">${t('relocate')}</span>`:''}</p>
  ${s.summary?`<p class="prose">${esc(s.summary)}</p>`:''}${s.skills?`<h3 class="sec">${t('skills')}</h3><p class="prose">${esc(s.skills)}</p>`:''}
  ${s.certs?`<h3 class="sec">${t('certs')}</h3><p class="prose">${esc(String(s.certs).split(' | ').join('\n'))}</p>`:''}${s.xp?`<h3 class="sec">${t('exps')}</h3><p class="prose">${esc(String(s.xp).split(' | ').join('\n'))}</p>`:''}
@@ -576,9 +615,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='rmpending'){pendingFiles.splice(+id,1);fillDocs()}
  else if(a==='rmdoc'){const d=(M.docs||[])[+id];if(!d)return;try{const j=await api('removeDoc',{uid:M.uid,token:M.token,fileId:d.id});M.docs=j.docs;store();fillDocs();fillStatus()}catch(err){toast(errMsg(err),1)}}
  else if(a==='askdel')delDialog();
+ else if(a==='editme'){editMode=!editMode;const w=$('#formWrap');w.hidden=!editMode;fillStatus();if(editMode)w.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(a==='pause')simple('pause','paused',j=>{M.status='paused'});
  else if(a==='resume')simple('resume','resumed',j=>{M.status='active'});
- else if(a==='dodelete')simple('delete','deleted',j=>{M.profile=null;M.docs=[];M.status='active';M.verified=false;M.token=rnd(32,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789');M.uid=rnd(20,'abcdefghijklmnopqrstuvwxyz0123456789')});
+ else if(a==='dodelete')simple('delete','deleted',j=>{justDeleted=true;editMode=false;M.profile=null;M.docs=[];M.status='active';M.verified=false;M.token=rnd(32,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789');M.uid=rnd(20,'abcdefghijklmnopqrstuvwxyz0123456789')});
  else if(a==='share')share();
  else if(a==='sendkey'){keyCopied=true;share(t('keyMsg')+'\n'+recKey())}
  else if(a==='copykey'){keyCopied=true;try{await navigator.clipboard.writeText(recKey());toast(t('keyCopiedMsg'))}catch(err){toast(recKey())}}
